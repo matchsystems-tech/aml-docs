@@ -1,0 +1,64 @@
+.brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--color-fd-border) 62%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--color-fd-muted) 72%, transparent);
+  box-shadow: var(--docs-brand-inset-shadow);
+
+  span {
+    color: var(--docs-brand-mark);
+    font-size: 22px;
+    font-weight: 850;
+    letter-spacing: -0.12em;
+    line-height: 1;
+  }
+}
+
+.brandCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.productName,
+.sectionName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.productName {
+  color: var(--color-fd-foreground);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.sectionName {
+  color: var(--color-fd-muted-foreground);
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+:global(.dark) {
+  .brandMark {
+    border-color: color-mix(in srgb, var(--color-fd-border) 82%, transparent);
+    background: color-mix(in srgb, var(--color-fd-muted) 74%, transparent);
+  }
+}

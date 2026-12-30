@@ -1,0 +1,50 @@
+.desktopSidebar {
+  background: color-mix(in srgb, var(--color-fd-card) 96%, var(--docs-sidebar-surface-tint) 4%);
+  box-shadow: var(--docs-sidebar-edge-shadow);
+
+  > :first-child {
+    gap: 14px;
+    padding: 17px 14px 10px;
+
+    > :first-child {
+      min-height: 40px;
+      align-items: center;
+    }
+
+    button[aria-label] {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    button[data-search-full] {
+      min-height: 40px;
+      padding-inline: 11px 9px;
+      border-color: color-mix(in srgb, var(--color-fd-border) 88%, transparent);
+      background: color-mix(in srgb, var(--color-fd-background) 70%, transparent);
+      box-shadow: var(--docs-control-shadow);
+      font-size: 13px;
+
+      kbd {
+        border: 0;
+        background: transparent;
+        padding-inline: 1px;
+        color: inherit;
+        font-size: 12px;
+        box-shadow: none;
+      }
+    }
+  }
+
+  > :nth-child(2) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-fd-border) 75%, transparent)
+      transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktopSidebar {
+    transition: none;
+  }
+}

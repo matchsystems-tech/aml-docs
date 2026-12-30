@@ -1,0 +1,31 @@
+:root {
+  --docs-page-background: var(--color-fd-background);
+  --docs-header-height: 56px;
+  --docs-sidebar-width: 268px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--docs-page-background);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout {
+    --fd-docs-row-1: var(--docs-header-height) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #nd-sidebar-mobile {
+    display: none;
+  }
+}
+
+a {
+  text-underline-offset: 0.2em;
+}

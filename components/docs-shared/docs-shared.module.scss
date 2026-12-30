@@ -1,0 +1,149 @@
+.intro {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-fd-card) 84%, var(--color-fd-background));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-fd-foreground) 10%, transparent);
+}
+
+.eyebrow,
+.introTitle,
+.introDescription,
+.statValue,
+.statLabel,
+.statCaption {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.introTitle {
+  color: var(--color-fd-foreground);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.introDescription {
+  max-width: 42rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 999px;
+  color: var(--color-fd-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.badgeDefault {
+  background: color-mix(in srgb, var(--color-fd-secondary) 72%, transparent);
+}
+
+.badgeInfo {
+  border-color: color-mix(in srgb, var(--color-fd-info) 28%, var(--color-fd-border));
+  background: color-mix(in srgb, var(--color-fd-info) 12%, transparent);
+  color: color-mix(in srgb, var(--color-fd-info) 72%, var(--color-fd-foreground));
+}
+
+.badgeSuccess {
+  border-color: color-mix(in srgb, var(--color-fd-success) 32%, var(--color-fd-border));
+  background: color-mix(in srgb, var(--color-fd-success) 12%, transparent);
+  color: color-mix(in srgb, var(--color-fd-success) 64%, var(--color-fd-foreground));
+}
+
+.badgeWarning {
+  border-color: color-mix(in srgb, var(--color-fd-warning) 38%, var(--color-fd-border));
+  background: color-mix(in srgb, var(--color-fd-warning) 14%, transparent);
+  color: color-mix(in srgb, var(--color-fd-warning) 62%, var(--color-fd-foreground));
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-fd-card) 72%, transparent);
+}
+
+.statValue {
+  color: var(--color-fd-foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.statLabel {
+  color: var(--color-fd-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.statCaption {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.featureGrid {
+  margin: 1rem 0 1.5rem;
+}
+
+.featureCard {
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--color-fd-card) 82%, transparent);
+}
+
+.featureCard:hover {
+  background: color-mix(in srgb, var(--color-fd-accent) 44%, var(--color-fd-card));
+}
+
+.note {
+  margin: 1.25rem 0;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .intro {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

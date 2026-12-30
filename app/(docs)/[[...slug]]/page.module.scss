@@ -1,0 +1,177 @@
+.contentWrapper {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding-top: 1.5rem;
+  padding-inline: 1.5rem;
+  overflow-x: clip;
+
+  &:global(.prose) {
+    letter-spacing: -0.0125rem;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 696px;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 767px) {
+    max-width: none;
+    margin: 0;
+    padding-top: 1rem;
+    padding-inline: max(16px, calc(16px + env(safe-area-inset-left)))
+      max(16px, calc(16px + env(safe-area-inset-right)));
+    padding-bottom: calc(
+      1.5rem + var(--mobile-bottom-nav-clearance, calc(64px + env(safe-area-inset-bottom)))
+    );
+
+    &:global(.prose) {
+      max-width: none;
+      overflow-wrap: anywhere;
+
+      :global(h1[id]),
+      :global(h2[id]),
+      :global(h3[id]),
+      :global(h4[id]),
+      :global(h5[id]),
+      :global(h6[id]) {
+        scroll-margin-top: calc(var(--docs-mobile-header-height, 53px) + 1rem);
+      }
+
+      :global(pre),
+      :global(table) {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      :global(pre) {
+        white-space: pre;
+      }
+
+      :global(table) {
+        display: block;
+      }
+
+      :global(img),
+      :global(video),
+      :global(iframe),
+      :global(svg) {
+        max-width: 100%;
+      }
+
+      :global(img),
+      :global(video) {
+        height: auto;
+      }
+
+      :global(code) {
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+.rootDesktopContent {
+  min-width: 0;
+  grid-area: main;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.mobileWikiHub {
+  min-width: 0;
+  grid-area: main;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.rootFallback {
+  box-sizing: border-box;
+  max-width: 696px;
+  margin-inline: auto;
+  padding: 3rem 1.5rem;
+  color: var(--color-fd-foreground);
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    color: var(--color-fd-muted-foreground);
+  }
+}
+
+.apiPage {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  overflow-x: clip;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  padding-inline: 0;
+
+  @media (min-width: 1280px) {
+    grid-column: 3 / -1;
+  }
+}
+
+.apiBody {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+
+  @media (max-width: 767px) {
+    overflow-wrap: anywhere;
+
+    :global(pre),
+    :global(table) {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    :global(table) {
+      display: block;
+    }
+
+    :global(img),
+    :global(video),
+    :global(iframe),
+    :global(svg) {
+      max-width: 100%;
+    }
+  }
+}
+
+.pageFooter {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  > :global(a) {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  > :global(.text-end) {
+    grid-column: 2 !important;
+  }
+}
+
+.apiFooter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 696px;
+  margin-inline: auto;
+  padding-inline: 24px;
+
+  @media (min-width: 1740px) {
+    margin-inline: 0;
+    margin-inline-start: max(
+      0px,
+      calc(50vw - 348px - var(--fd-sidebar-width, 14rem))
+    );
+  }
+}

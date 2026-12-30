@@ -1,0 +1,49 @@
+.layout {
+  --mobile-bottom-nav-clearance: calc(64px + env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+  min-width: 0;
+
+  @media (max-width: 767px) {
+    padding-bottom: var(--mobile-bottom-nav-clearance);
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    padding-bottom: 0;
+  }
+}
+
+.desktopLayout {
+  min-width: 0;
+  min-height: calc(100dvh - var(--docs-mobile-header-height, 53px));
+
+  @media (min-width: 768px) {
+    min-height: calc(100dvh - var(--docs-header-height, 56px));
+
+    :global([data-sidebar-panel]) {
+      // Keep Fumadocs' real sidebar controls, but dock them in the external header
+      // so the collapsed-state panel cannot overlap article headings.
+      top: calc(var(--docs-header-height, 56px) / 2) !important;
+      z-index: 30 !important;
+      transform: translateY(-50%);
+    }
+
+    :global([data-sidebar-placeholder]) {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: var(--fd-sidebar-width);
+      height: 100dvh;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    :global(#nd-toc) {
+      position: fixed;
+      inset-block: var(--docs-header-height, 56px) 0;
+      inset-inline-end: 0;
+      height: auto;
+    }
+  }
+}

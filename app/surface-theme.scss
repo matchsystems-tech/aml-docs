@@ -1,0 +1,92 @@
+:root,
+.light {
+  --docs-brand-mark: #16824c;
+  --docs-navigation-current-background: #edf8f1;
+  --docs-navigation-current-foreground: #21824f;
+  --docs-navigation-api-current-foreground: #21824f;
+  --docs-navigation-indicator: #2b9b61;
+  --docs-sidebar-surface-tint: #f7faf8;
+  --docs-sidebar-edge-shadow: 1px 0 0 rgb(16 24 40 / 2%);
+  --docs-control-shadow: 0 1px 1px rgb(16 24 40 / 2%);
+  --docs-brand-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 72%);
+  --docs-media-surface: #000;
+  --docs-on-media: #fff;
+  --docs-media-error: #dc2626;
+  --docs-backdrop: rgb(0 0 0 / 40%);
+  --docs-bottom-navigation-shadow: 0 -2px 12px rgb(15 23 42 / 6%);
+  --docs-drawer-shadow: 0 -12px 32px rgb(15 23 42 / 10%);
+  --docs-api-label-foreground: #2f8b57;
+  --docs-api-default-background: #eaf1ff;
+  --docs-api-default-foreground: #3165e7;
+  --docs-api-post-background: #edf3ff;
+  --docs-api-post-foreground: #3367df;
+  --docs-api-get-background: #e9f8ef;
+  --docs-api-get-foreground: #208354;
+  --docs-api-put-background: #fff5da;
+  --docs-api-put-foreground: #9a6200;
+  --docs-api-delete-background: #fff0f1;
+  --docs-api-delete-foreground: #c23b48;
+  --docs-api-required-foreground: #e4545f;
+  --docs-api-action-background: #4775f5;
+  --docs-api-action-foreground: #fff;
+  --docs-api-action-shadow: 0 6px 14px rgb(65 105 225 / 18%);
+  --docs-api-endpoint-border: var(--color-fd-border);
+  --docs-api-section-divider: var(--color-fd-border);
+  --docs-api-parameter-divider: color-mix(in srgb, var(--color-fd-border) 72%, transparent);
+  --docs-api-endpoint-surface: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 72%)),
+    var(--color-fd-card);
+  --docs-api-endpoint-shadow: 0 1px 2px rgb(15 23 42 / 5%), inset 0 1px 0 rgb(255 255 255 / 80%);
+  --docs-api-control-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  --docs-api-code-panel-surface: linear-gradient(180deg, rgb(247 249 247 / 88%), rgb(255 255 255 / 96%)),
+    var(--color-fd-card);
+  --docs-api-code-panel-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 16px 40px rgb(15 23 42 / 5%);
+  --docs-api-code-surface: #fff;
+  --docs-api-code-foreground: #41627f;
+  --docs-api-code-border: var(--color-fd-border);
+}
+
+.dark {
+  --docs-brand-mark: #4cc477;
+  --docs-navigation-current-background: rgb(63 185 80 / 12%);
+  --docs-navigation-current-foreground: #4cc477;
+  --docs-navigation-api-current-foreground: #3fb950;
+  --docs-navigation-indicator: #2b9b61;
+  --docs-sidebar-surface-tint: #f7faf8;
+  --docs-sidebar-edge-shadow: 1px 0 0 rgb(16 24 40 / 2%);
+  --docs-control-shadow: 0 1px 1px rgb(0 0 0 / 24%);
+  --docs-brand-inset-shadow: none;
+  --docs-media-surface: #000;
+  --docs-on-media: #fff;
+  --docs-media-error: #dc2626;
+  --docs-backdrop: rgb(0 0 0 / 40%);
+  --docs-bottom-navigation-shadow: 0 -2px 12px rgb(0 0 0 / 24%);
+  --docs-drawer-shadow: 0 -12px 32px rgb(0 0 0 / 28%);
+  --docs-api-label-foreground: #57d688;
+  --docs-api-default-background: rgb(121 160 255 / 15%);
+  --docs-api-default-foreground: #79a0ff;
+  --docs-api-post-background: rgb(121 160 255 / 15%);
+  --docs-api-post-foreground: #79a0ff;
+  --docs-api-get-background: rgb(63 185 80 / 15%);
+  --docs-api-get-foreground: #3fb950;
+  --docs-api-put-background: rgb(227 160 8 / 15%);
+  --docs-api-put-foreground: #e3a008;
+  --docs-api-delete-background: rgb(248 81 73 / 15%);
+  --docs-api-delete-foreground: #f85149;
+  --docs-api-required-foreground: #f85149;
+  --docs-api-action-background: #5685f9;
+  --docs-api-action-foreground: #fff;
+  --docs-api-action-shadow: 0 6px 14px rgb(65 105 225 / 28%);
+  --docs-api-endpoint-border: hsl(0 0% 18%);
+  --docs-api-section-divider: hsl(0 0% 20%);
+  --docs-api-parameter-divider: hsl(0 0% 20%);
+  --docs-api-endpoint-surface: linear-gradient(180deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 5%)),
+    var(--color-fd-card);
+  --docs-api-endpoint-shadow: 0 1px 2px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  --docs-api-control-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+  --docs-api-code-panel-surface: linear-gradient(180deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 3%)),
+    var(--color-fd-card);
+  --docs-api-code-panel-shadow: 0 1px 2px rgb(0 0 0 / 24%), 0 16px 40px rgb(0 0 0 / 16%);
+  --docs-api-code-surface: hsl(0 0% 8%);
+  --docs-api-code-foreground: #a5c6e0;
+  --docs-api-code-border: hsl(0 0% 18%);
+}
