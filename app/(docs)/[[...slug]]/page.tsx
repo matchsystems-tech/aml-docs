@@ -1,3 +1,4 @@
+import { SyncedArticleToc } from '@/components/article-toc/article-toc';
 import { mdxComponents } from '@/components/mdx';
 import { MobileWikiHub } from '@/components/wiki-hub/mobile-wiki-hub';
 import type { LocaleCode } from '@/lib/i18n-links';
@@ -108,7 +109,11 @@ function renderDocsPage(
       footer={{
         component: <PageFooter className={styles.pageFooter} />,
       }}
-      tableOfContent={{ enabled: hasToc }}
+      tableOfContent={{
+        enabled: hasToc,
+        single: true,
+        component: hasToc ? <SyncedArticleToc /> : undefined,
+      }}
       tableOfContentPopover={{ enabled: false }}
     >
       <DocsTitle>{page.data.title}</DocsTitle>

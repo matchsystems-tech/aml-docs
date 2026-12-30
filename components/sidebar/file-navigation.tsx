@@ -1,12 +1,19 @@
 'use client';
 
+import {
+  clearPinnedAnchor,
+  extractAnchorId,
+  isPlainLeftClick,
+  navigateToAnchor,
+  pinActiveAnchor,
+  useSyncedActiveAnchor,
+} from '@/components/docs-shared/active-anchor';
 import type {
   NavigationAnchor,
   NavigationPage,
   SectionNavigation,
 } from '@/lib/section-navigation';
 import type { Folder, Item, Separator } from 'fumadocs-core/page-tree';
-import { AnchorProvider, useActiveAnchor } from 'fumadocs-core/toc';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -50,13 +57,6 @@ function normalizePathname(value: string): string {
   } catch {
     return pathOnly;
   }
-}
-
-function getAnchorId(url: string): string | undefined {
-  const hashIndex = url.indexOf('#');
-  if (hashIndex === -1 || hashIndex === url.length - 1) return undefined;
-
-  return url.slice(hashIndex + 1);
 }
 
 function getAnchorsId(pageUrl: string): string {
@@ -188,80 +188,18 @@ function AnchorItems({
   minDepth: number;
   onNavigate?: () => void;
 }) {
-  const observedAnchorId = useActiveAnchor();
-  const [hashAnchorId, setHashAnchorId] = useState<string>();
-  const [scrollAnchorId, setScrollAnchorId] = useState<string>();
-  const [hasUserScrolled, setHasUserScrolled] = useState(false);
-
-  useEffect(() => {
-    const updateHash = () => {
-      const hash = window.location.hash.slice(1);
-      if (!hash) setHashAnchorId(undefined);
-      else {
-        try {
-          setHashAnchorId(decodeURI(hash));
-        } catch {
-          setHashAnchorId(hash);
-        }
-      }
-      setHasUserScrolled(false);
-    };
-
-    updateHash();
-    window.addEventListener('hashchange', updateHash);
-    window.addEventListener('popstate', updateHash);
-
-    return () => {
-      window.removeEventListener('hashchange', updateHash);
-      window.removeEventListener('popstate', updateHash);
-    };
-  }, []);
-
-  useEffect(() => {
-    const updateFromScroll = () => {
-      const headings = anchors.flatMap((anchor) => {
-        const id = getAnchorId(anchor.url);
-        const element = id ? document.getElementById(id) : null;
-        return id && element
-          ? [{ id, top: element.getBoundingClientRect().top }]
-          : [];
-      });
-      if (headings.length === 0) {
-        setScrollAnchorId(undefined);
-        return;
-      }
-
-      const topOffset = 112;
-      const active = headings.reduce(
-        (current, heading) =>
-          heading.top <= topOffset ? heading.id : current,
-        headings[0].id,
-      );
-      setScrollAnchorId(active);
-    };
-
-    updateFromScroll();
-    const handleScroll = () => {
-      setHasUserScrolled(true);
-      updateFromScroll();
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateFromScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateFromScroll);
-    };
-  }, [anchors]);
-
-  const activeAnchorId = hasUserScrolled
-    ? (observedAnchorId ?? scrollAnchorId ?? hashAnchorId)
-    : (hashAnchorId ?? observedAnchorId ?? scrollAnchorId);
+  const anchorIds = useMemo(
+    () =>
+      anchors
+        .map((anchor) => extractAnchorId(anchor.url))
+        .filter((id): id is string => Boolean(id)),
+    [anchors],
+  );
+  const activeAnchorId = useSyncedActiveAnchor(anchorIds);
 
   return anchors.map((anchor) => {
-    const anchorId = getAnchorId(anchor.url);
-    const isActive = anchorId === activeAnchorId;
+    const anchorId = extractAnchorId(anchor.url);
+    const isActive = Boolean(anchorId && anchorId === activeAnchorId);
     const style = {
       '--anchor-level': Math.max(0, anchor.depth - minDepth),
     } as CSSProperties;
@@ -274,7 +212,13 @@ function AnchorItems({
         data-active={isActive || undefined}
         aria-current={isActive ? 'location' : undefined}
         style={style}
-        onClick={onNavigate}
+        onClick={(event) => {
+          if (isPlainLeftClick(event) && anchorId) {
+            event.preventDefault();
+            navigateToAnchor(anchorId);
+          }
+          onNavigate?.();
+        }}
       >
         <span className={styles.anchorDot} aria-hidden="true" />
         <span className={styles.anchorLabel}>{anchor.title}</span>
@@ -293,14 +237,6 @@ function FileNavigationEntry({ page }: { page: NavigationPage }) {
   const minDepth = hasAnchors
     ? Math.min(...page.anchors.map((anchor) => anchor.depth))
     : 0;
-  const toc = useMemo(
-    () =>
-      page.anchors.map((anchor) => ({
-        ...anchor,
-        url: `#${getAnchorId(anchor.url) ?? ''}`,
-      })),
-    [page.anchors],
-  );
 
   const anchors = (
     <div
@@ -310,15 +246,14 @@ function FileNavigationEntry({ page }: { page: NavigationPage }) {
       hidden={!isExpanded}
     >
       {isCurrent ? (
-        <AnchorProvider toc={toc} single>
-          <AnchorItems
-            anchors={page.anchors}
-            minDepth={minDepth}
-            onNavigate={onNavigate}
-          />
-        </AnchorProvider>
+        <AnchorItems
+          anchors={page.anchors}
+          minDepth={minDepth}
+          onNavigate={onNavigate}
+        />
       ) : (
         page.anchors.map((anchor) => {
+          const anchorId = extractAnchorId(anchor.url);
           const style = {
             '--anchor-level': Math.max(0, anchor.depth - minDepth),
           } as CSSProperties;
@@ -329,7 +264,12 @@ function FileNavigationEntry({ page }: { page: NavigationPage }) {
               href={anchor.url}
               className={styles.anchorLink}
               style={style}
-              onClick={onNavigate}
+              onClick={(event) => {
+                if (isPlainLeftClick(event) && anchorId) {
+                  pinActiveAnchor(anchorId);
+                }
+                onNavigate?.();
+              }}
             >
               <span className={styles.anchorDot} aria-hidden="true" />
               <span className={styles.anchorLabel}>{anchor.title}</span>
@@ -352,7 +292,33 @@ function FileNavigationEntry({ page }: { page: NavigationPage }) {
           href={page.url}
           className={styles.fileLink}
           aria-current={isCurrent ? 'page' : undefined}
-          onClick={onNavigate}
+          onClick={(event) => {
+            if (isPlainLeftClick(event)) {
+              clearPinnedAnchor();
+              if (
+                isCurrent &&
+                typeof window !== 'undefined' &&
+                (window.location.hash || window.scrollY > 0)
+              ) {
+                event.preventDefault();
+                if (window.location.hash) {
+                  window.history.pushState(
+                    null,
+                    '',
+                    `${window.location.pathname}${window.location.search}`,
+                  );
+                }
+                const reducedMotion = window.matchMedia(
+                  '(prefers-reduced-motion: reduce)',
+                ).matches;
+                window.scrollTo({
+                  top: 0,
+                  behavior: reducedMotion ? 'auto' : 'smooth',
+                });
+              }
+            }
+            onNavigate?.();
+          }}
         >
           {page.method ? (
             <span className={styles.methodBadge} data-method={page.method}>

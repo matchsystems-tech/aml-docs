@@ -1,0 +1,124 @@
+.placeholder {
+  display: none;
+
+  @media (min-width: 1280px) {
+    display: block;
+    width: var(--fd-toc-width, 268px);
+  }
+}
+
+.toc {
+  box-sizing: border-box;
+  grid-area: toc;
+  display: none;
+  flex-direction: column;
+  width: var(--fd-toc-width, 268px);
+  padding: 3rem 1rem 0.5rem 0;
+
+  @media (min-width: 1280px) {
+    display: flex;
+  }
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.titleIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.scrollArea {
+  position: relative;
+  min-height: 0;
+  margin-left: 1px;
+  padding-block: 12px;
+  overflow: auto;
+  font-size: 0.875rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #fff 16px,
+    #fff calc(100% - 16px),
+    transparent
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.trackSvg {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+.passivePath {
+  stroke: color-mix(in srgb, var(--color-fd-foreground) 12%, transparent);
+}
+
+.activePath {
+  stroke: var(--docs-navigation-indicator, var(--color-fd-primary));
+  transition: clip-path 150ms ease;
+}
+
+.itemLink {
+  position: relative;
+  display: block;
+  padding-block: 6px;
+  padding-inline-end: 8px;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 140ms ease;
+
+  &:first-of-type {
+    padding-top: 0;
+  }
+
+  &:last-of-type {
+    padding-bottom: 0;
+  }
+
+  &:hover {
+    color: var(--color-fd-foreground);
+  }
+
+  &[data-active='true'] {
+    color: var(--docs-navigation-current-foreground, var(--color-fd-primary));
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--docs-navigation-indicator, var(--color-fd-primary));
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activePath,
+  .itemLink {
+    transition: none;
+  }
+}
