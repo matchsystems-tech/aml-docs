@@ -1,0 +1,25 @@
+name: Deploy aml-docs to DigitalOcean
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger DigitalOcean App deployment
+        env:
+          DO_APP_ID: ${{ secrets.DO_APP_ID }}
+          DO_API_TOKEN: ${{ secrets.DO_API_TOKEN }}
+        run: |
+          if [ -n "${DO_APP_ID:-}" ] && [ -n "${DO_API_TOKEN:-}" ]; then
+            curl -fsS -X POST \
+              -H "Authorization: Bearer ${DO_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d '{"force_build": true}' \
+              "https://api.digitalocean.com/v2/apps/${DO_APP_ID}/deployments"
+          else
+            echo "DO secrets not set, skipping trigger"
+          fi
