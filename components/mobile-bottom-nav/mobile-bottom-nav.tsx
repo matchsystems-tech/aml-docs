@@ -6,7 +6,6 @@ import type { ReactNode, RefObject } from 'react';
 import { ThemeIconToggle } from '@/components/header/mobile-theme-control';
 import {
   getLocaleFromPathname,
-  getPairedUrl,
   normalizeCleanPath,
 } from '@/lib/i18n-links';
 import styles from './mobile-bottom-nav.module.scss';
@@ -46,16 +45,6 @@ function WikiIcon() {
   );
 }
 
-function LangIcon() {
-  return (
-    <NavIcon>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3.6 9h16.8M3.6 15h16.8" />
-      <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
-    </NavIcon>
-  );
-}
-
 function TableOfContentsIcon() {
   return (
     <NavIcon>
@@ -82,13 +71,12 @@ export function MobileBottomNav({
       tableOfContentsTriggerRef,
   );
   const isHub = clean === '/' || clean === '/ru' || clean === '/docs';
-  const pairedHref = getPairedUrl(clean);
 
   return (
     <nav
       className={styles.navigation}
       aria-label={locale === 'ru' ? 'Основная мобильная навигация' : 'Mobile navigation'}
-      data-item-count={canOpenTableOfContents ? 4 : 3}
+      data-item-count={canOpenTableOfContents ? 3 : 2}
     >
       <Link
         href={locale === 'ru' ? '/ru' : '/'}
@@ -99,16 +87,6 @@ export function MobileBottomNav({
       >
         <WikiIcon />
         <span className={styles.label}>{locale === 'ru' ? 'Разделы' : 'Docs'}</span>
-      </Link>
-
-      <Link
-        href={pairedHref}
-        className={styles.item}
-        aria-label={locale === 'ru' ? 'Switch to English' : 'Переключить на русский'}
-        title={locale === 'ru' ? 'English' : 'Русский'}
-      >
-        <LangIcon />
-        <span className={styles.label}>{locale === 'ru' ? 'EN' : 'RU'}</span>
       </Link>
 
       {canOpenTableOfContents ? (

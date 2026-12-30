@@ -37,14 +37,24 @@ export function getMDXComponents(components?: MDXComponents) {
     DocVideo,
     Tab,
     Tabs,
-    img: (props) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        loading="lazy"
-        alt={typeof props.alt === 'string' ? props.alt : ''}
-        {...props}
-      />
-    ),
+    img: ({ src, alt, width, height, ...rest }) => {
+      const resolved =
+        typeof src === 'object' && src !== null && 'src' in src
+          ? (src as { src: string; width?: number; height?: number })
+          : null;
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          loading="lazy"
+          decoding="async"
+          src={resolved ? resolved.src : (src as string | undefined)}
+          width={width ?? resolved?.width}
+          height={height ?? resolved?.height}
+          alt={typeof alt === 'string' ? alt : ''}
+          {...rest}
+        />
+      );
+    },
     ...components,
   } satisfies MDXComponents;
 }

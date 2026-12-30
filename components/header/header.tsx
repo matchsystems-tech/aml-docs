@@ -10,6 +10,7 @@ import {
   normalizeCleanPath,
 } from '@/lib/i18n-links';
 import type { SectionInfo } from '@/lib/source';
+import { LanguageDropdown } from './language-dropdown';
 import { ThemeIconToggle } from './mobile-theme-control';
 import styles from './header.module.scss';
 
@@ -33,7 +34,8 @@ export function DocHeader({
   const sections = sectionsByLocale[locale] ?? [];
   const routeSection = getRouteSection(pathname, locale);
   const pairedUrl = getPairedUrl(pathname);
-  const enHref = locale === 'en' ? normalizeCleanPath(pathname) || '/api' : pairedUrl;
+  const rawEnHref = locale === 'en' ? normalizeCleanPath(pathname) || '/api' : pairedUrl;
+  const enHref = rawEnHref === '/' || rawEnHref === '/docs' ? '/api' : rawEnHref;
   const ruHref = locale === 'ru' ? normalizeCleanPath(pathname) : pairedUrl;
 
   return (
@@ -77,22 +79,13 @@ export function DocHeader({
         >
           {locale === 'ru' ? 'Кабинет' : 'Open App'}
         </a>
-        <div className={styles.langGroup} role="group" aria-label="Language switch">
-          <Link
-            href={enHref === '/' || enHref === '/docs' ? '/api' : enHref}
-            className={`${styles.langItem} ${locale === 'en' ? styles.langActive : ''}`}
-            aria-current={locale === 'en' ? 'true' : undefined}
-          >
-            EN
-          </Link>
-          <Link
-            href={ruHref}
-            className={`${styles.langItem} ${locale === 'ru' ? styles.langActive : ''}`}
-            aria-current={locale === 'ru' ? 'true' : undefined}
-          >
-            RU
-          </Link>
-        </div>
+        <LanguageDropdown
+          currentCode={locale}
+          options={[
+            { code: 'en', shortLabel: 'EN', label: 'English', href: enHref },
+            { code: 'ru', shortLabel: 'RU', label: 'Русский', href: ruHref },
+          ]}
+        />
         <ThemeIconToggle />
       </div>
     </header>

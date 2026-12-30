@@ -79,36 +79,6 @@
   }
 }
 
-.langGroup {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 8px;
-  background: var(--color-fd-secondary);
-}
-
-.langItem {
-  padding: 4px 9px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-fd-muted-foreground);
-  text-decoration: none;
-  line-height: 1.2;
-  transition: color 0.15s, background-color 0.15s;
-
-  &:hover {
-    color: var(--color-fd-foreground);
-  }
-}
-
-.langActive {
-  color: var(--color-fd-foreground);
-  background: var(--color-fd-background);
-  box-shadow: var(--docs-control-shadow);
-}
-
 .extLink {
   padding: 6px 10px;
   border: 1px solid var(--color-fd-border);

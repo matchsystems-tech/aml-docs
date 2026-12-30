@@ -20,6 +20,20 @@ body {
   }
 }
 
+@media (min-width: 1280px) {
+  #nd-docs-layout {
+    // Keep desktop article column centered at 50vw when collapsing the left sidebar.
+    --fd-sidebar-col: var(--fd-sidebar-width) !important;
+    --fd-toc-width: var(--docs-sidebar-width, 268px) !important;
+  }
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted: hsl(217, 28%, 14.5%);
+  --color-fd-secondary: hsl(217, 28%, 16%);
+  --color-fd-muted-foreground: hsl(214, 20%, 74%);
+}
+
 @media (max-width: 767px) {
   #nd-sidebar-mobile {
     display: none;

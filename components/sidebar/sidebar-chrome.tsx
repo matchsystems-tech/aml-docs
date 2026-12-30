@@ -1,3 +1,4 @@
+import { MatchSystemsMark } from '@/components/brand/matchsystems-mark';
 import styles from './sidebar-chrome.module.scss';
 
 export function SidebarBrand({
@@ -10,7 +11,7 @@ export function SidebarBrand({
   return (
     <span className={`${styles.brand} ${className ?? ''}`}>
       <span className={styles.brandMark} aria-hidden="true">
-        <span>MS</span>
+        <MatchSystemsMark size={24} />
       </span>
       <span className={styles.brandCopy}>
         <span className={styles.productName}>MatchSystems</span>

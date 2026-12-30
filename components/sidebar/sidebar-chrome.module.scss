@@ -16,14 +16,7 @@
   border-radius: 11px;
   background: color-mix(in srgb, var(--color-fd-muted) 72%, transparent);
   box-shadow: var(--docs-brand-inset-shadow);
-
-  span {
-    color: var(--docs-brand-mark);
-    font-size: 22px;
-    font-weight: 850;
-    letter-spacing: -0.12em;
-    line-height: 1;
-  }
+  color: var(--color-fd-foreground);
 }
 
 .brandCopy {

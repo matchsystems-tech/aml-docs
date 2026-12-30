@@ -40,13 +40,11 @@ export default async function DocsRouteLayout({
 
   return (
     <div className={styles.layout}>
+      <MobileDocsNav />
       {isHubRoute ? (
         <MobileBottomNav />
       ) : (
-        <>
-          <MobileDocsNav />
-          <MobileSectionNavigation navigation={navigation} />
-        </>
+        <MobileSectionNavigation navigation={navigation} />
       )}
       <DocsShell>
         <SectionDocsLayout

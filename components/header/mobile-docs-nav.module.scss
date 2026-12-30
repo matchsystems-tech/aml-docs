@@ -23,6 +23,9 @@
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-fd-foreground);
   font-size: 15px;
   font-weight: 700;
@@ -43,26 +46,11 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   margin-left: auto;
 
-  :global(button) {
+  :global(button[data-search]) {
     min-width: 44px;
     min-height: 44px;
   }
-}
-
-.langSwitch {
-  display: inline-flex;
-  min-width: 40px;
-  min-height: 34px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-fd-foreground);
-  text-decoration: none;
 }
