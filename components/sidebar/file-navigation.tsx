@@ -5,11 +5,12 @@ import type {
   NavigationPage,
   SectionNavigation,
 } from '@/lib/section-navigation';
-import type { Folder, Item } from 'fumadocs-core/page-tree';
+import type { Folder, Item, Separator } from 'fumadocs-core/page-tree';
 import { AnchorProvider, useActiveAnchor } from 'fumadocs-core/toc';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  Fragment,
   createContext,
   useCallback,
   useContext,
@@ -390,9 +391,20 @@ export function FileNavigation({ className }: { className?: string }) {
       className={[styles.navigation, className].filter(Boolean).join(' ')}
       data-variant={variant}
     >
-      {navigation.pages.map((page) => (
-        <FileNavigationEntry key={page.url} page={page} />
-      ))}
+      {navigation.pages.map((page, index) => {
+        const prevGroup =
+          index > 0 ? navigation.pages[index - 1].group : undefined;
+        const showGroup = Boolean(page.group && page.group !== prevGroup);
+
+        return (
+          <Fragment key={page.url}>
+            {showGroup ? (
+              <div className={styles.groupHeader}>{page.group}</div>
+            ) : null}
+            <FileNavigationEntry page={page} />
+          </Fragment>
+        );
+      })}
     </nav>
   );
 }
@@ -413,13 +425,18 @@ export function FileNavigationFolder({
   children: ReactNode;
 }) {
   return (
-    <>
+    <div className={styles.folderGroup}>
+      {item.name ? (
+        <div className={styles.groupHeader}>{item.name}</div>
+      ) : null}
       {item.index ? <FileNavigationPageTreeItem item={item.index} /> : null}
       {children}
-    </>
+    </div>
   );
 }
 
-export function FileNavigationSeparator() {
-  return null;
+export function FileNavigationSeparator({ item }: { item: Separator }) {
+  if (!item.name) return null;
+
+  return <div className={styles.groupHeader}>{item.name}</div>;
 }

@@ -130,8 +130,16 @@ export function getSectionTree(locale: LocaleCode, section: string): Root {
   if (!folder) {
     return { name: '', children: [] };
   }
+  const hasIndexInChildren = folder.index
+    ? folder.children.some(
+        (child) => child.type === 'page' && child.url === folder.index?.url,
+      )
+    : false;
   return {
     name: folder.name,
-    children: folder.index ? [folder.index, ...folder.children] : folder.children,
+    children:
+      folder.index && !hasIndexInChildren
+        ? [folder.index, ...folder.children]
+        : folder.children,
   };
 }

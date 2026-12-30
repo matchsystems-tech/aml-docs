@@ -1,7 +1,7 @@
 :root {
   --docs-page-background: var(--color-fd-background);
   --docs-header-height: 56px;
-  --docs-sidebar-width: 268px;
+  --docs-sidebar-width: 288px;
 }
 
 html,
@@ -17,6 +17,11 @@ body {
 @media (min-width: 768px) {
   #nd-docs-layout {
     --fd-docs-row-1: var(--docs-header-height) !important;
+    --fd-sidebar-width: var(--docs-sidebar-width) !important;
+  }
+
+  #nd-docs-layout [data-sidebar-placeholder] {
+    --fd-sidebar-width: var(--docs-sidebar-width) !important;
   }
 }
 
@@ -24,7 +29,7 @@ body {
   #nd-docs-layout {
     // Keep desktop article column centered at 50vw when collapsing the left sidebar.
     --fd-sidebar-col: var(--fd-sidebar-width) !important;
-    --fd-toc-width: var(--docs-sidebar-width, 268px) !important;
+    --fd-toc-width: var(--docs-sidebar-width, 288px) !important;
   }
 }
 

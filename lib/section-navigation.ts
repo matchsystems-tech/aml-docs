@@ -5,7 +5,15 @@ import type {
   Root as PageTreeRoot,
 } from 'fumadocs-core/page-tree';
 import type { LocaleCode } from './i18n-links';
+import sidebarMetaRaw from './sidebar-meta.json';
 import { getSectionTree, source, toRawSlug } from './source';
+
+const sidebarMeta = sidebarMetaRaw as {
+  hiddenUrls?: string[];
+  labels?: Record<string, string>;
+};
+const hiddenUrls = new Set(sidebarMeta.hiddenUrls ?? []);
+const sidebarLabels = sidebarMeta.labels ?? {};
 
 export interface NavigationAnchor {
   depth: number;
@@ -15,6 +23,7 @@ export interface NavigationAnchor {
 
 export interface NavigationPage {
   anchors: NavigationAnchor[];
+  group?: string;
   label: string;
   method?: string;
   url: string;
@@ -143,19 +152,28 @@ export function getSectionNavigation(
   const pages: NavigationPage[] = [];
   const seenPageUrls = new Set<string>();
 
-  const visitNode = (node: PageTreeNode): void => {
+  let currentGroup: string | undefined;
+
+  const visitNode = (node: PageTreeNode, groupOverride?: string): void => {
+    if (node.type === 'separator') {
+      currentGroup = asText(node.name) || undefined;
+      return;
+    }
+
     if (isPageNode(node)) {
       const pageUrl = normalizeNavigationUrl(node.url);
-      if (!pageUrl || seenPageUrls.has(pageUrl)) return;
+      if (!pageUrl || hiddenUrls.has(pageUrl) || seenPageUrls.has(pageUrl)) return;
       const page = pagesByUrl.get(pageUrl);
       if (!page) return;
       const pageData = getPageData(page);
-      const label = pageData.title || asText(node.name);
+      const label = sidebarLabels[pageUrl] || pageData.title || asText(node.name);
       if (!label) return;
 
+      const activeGroup = groupOverride ?? currentGroup;
       seenPageUrls.add(pageUrl);
       pages.push({
         anchors: buildAnchors(page, pageUrl),
+        ...(activeGroup ? { group: activeGroup } : {}),
         label,
         method: pageData.method,
         url: pageUrl,
@@ -164,12 +182,15 @@ export function getSectionNavigation(
     }
 
     if (isFolderNode(node)) {
-      if (node.index) visitNode(node.index);
-      node.children.forEach(visitNode);
+      const folderGroup = asText(node.name) || groupOverride || currentGroup;
+      const prevGroup = currentGroup;
+      if (node.index) visitNode(node.index, folderGroup);
+      node.children.forEach((child) => visitNode(child, folderGroup));
+      currentGroup = prevGroup;
     }
   };
 
-  sectionTree.children.forEach(visitNode);
+  sectionTree.children.forEach((child) => visitNode(child));
 
   return {
     pages,

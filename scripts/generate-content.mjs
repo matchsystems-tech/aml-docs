@@ -303,6 +303,175 @@ function detectMethod(title) {
   return m ? m[1].toUpperCase() : null;
 }
 
+const sidebarMetaPath = path.join(path.dirname(pairSlugsPath), 'sidebar-meta.json');
+
+const HIDDEN_SIDEBAR_SLUGS = ['/api/faq', '/ru/api/faq'];
+
+const PAGE_OVERRIDES = {
+  '/api': { sidebarLabel: 'API & Dashboard Overview' },
+  '/api/transaction-dashboard': { sidebarLabel: 'Transaction Dashboard' },
+  '/api/faq': { title: 'Guides & Concepts' },
+  '/api/faq/creating-api-key': { sidebarLabel: 'Creating an API Key' },
+  '/api/faq/blockchain-identification': { sidebarLabel: 'Supported Blockchains' },
+  '/api/faq/risk-definition': { sidebarLabel: 'Risk Scoring Model' },
+  '/api/faq/api-categories': { sidebarLabel: 'Custom Risk Categories' },
+  '/api/technical': { sidebarLabel: 'Authentication & Errors' },
+  '/api/technical/address-risk': { sidebarLabel: 'Address Risk Check' },
+  '/api/technical/transaction-risk': { sidebarLabel: 'Transaction Risk Check' },
+  '/api/technical/user-balances': { sidebarLabel: 'Account Balance' },
+  '/api/technical/category-list': { sidebarLabel: 'List Custom Categories' },
+  '/api/technical/category-set': { sidebarLabel: 'Assign Address Category' },
+
+  '/ru/api': { sidebarLabel: 'Обзор API и дашборда' },
+  '/ru/api/transaction-dashboard': { sidebarLabel: 'Дашборд транзакций' },
+  '/ru/api/faq': { title: 'Начало работы и справочник' },
+  '/ru/api/faq/creating-api-key': { sidebarLabel: 'Создание API-ключа' },
+  '/ru/api/faq/blockchain-identification': { sidebarLabel: 'Поддерживаемые сети' },
+  '/ru/api/faq/risk-definition': { sidebarLabel: 'Определение уровня риска' },
+  '/ru/api/faq/api-categories': { sidebarLabel: 'Пользовательские категории' },
+  '/ru/api/technical': { sidebarLabel: 'Аутентификация и формат API' },
+  '/ru/api/technical/address-risk': { sidebarLabel: 'Проверка адреса' },
+  '/ru/api/technical/transaction-risk': { sidebarLabel: 'Проверка транзакции' },
+  '/ru/api/technical/user-balances': { sidebarLabel: 'Баланс аккаунта' },
+  '/ru/api/technical/category-list': { sidebarLabel: 'Список категорий' },
+  '/ru/api/technical/category-set': { sidebarLabel: 'Назначение категории адресу' },
+
+  '/analyzer': { sidebarLabel: 'Analyzer Overview' },
+  '/analyzer/overview': {
+    title: 'Explorer (Risk Search)',
+    sidebarLabel: 'Search Workspace',
+  },
+  '/analyzer/overview/address': { sidebarLabel: 'Check Address' },
+  '/analyzer/overview/transaction': { sidebarLabel: 'Check Transaction' },
+  '/analyzer/visualizer': {
+    title: 'Graph Workspace',
+    sidebarLabel: 'Graph Workspace',
+  },
+  '/analyzer/visualizer/address': { sidebarLabel: 'Expand Address Graph' },
+  '/analyzer/visualizer/connection': { sidebarLabel: 'Inspect Connection' },
+  '/analyzer/visualizer/cluster-connection': { sidebarLabel: 'Cluster Connections' },
+  '/analyzer/visualizer/detailed-info': { sidebarLabel: 'Node Details Panel' },
+  '/analyzer/visualizer/removing-objects': { sidebarLabel: 'Removing Graph Nodes' },
+
+  '/ru/analyzer': { sidebarLabel: 'Обзор AML Анализатора' },
+  '/ru/analyzer/overview': {
+    title: 'Эксплорер (Поиск рисков)',
+    sidebarLabel: 'Поиск рисков',
+  },
+  '/ru/analyzer/overview/address': { sidebarLabel: 'Проверка адреса' },
+  '/ru/analyzer/overview/transaction': { sidebarLabel: 'Проверка транзакции' },
+  '/ru/analyzer/visualizer': {
+    title: 'Работа с графом',
+    sidebarLabel: 'Рабочая область графа',
+  },
+  '/ru/analyzer/visualizer/address': { sidebarLabel: 'Граф связей адреса' },
+  '/ru/analyzer/visualizer/connection': { sidebarLabel: 'Связь между адресами' },
+  '/ru/analyzer/visualizer/cluster-connection': { sidebarLabel: 'Связь кластера с адресом' },
+  '/ru/analyzer/visualizer/detailed-info': { sidebarLabel: 'Детальная информация узла' },
+  '/ru/analyzer/visualizer/removing-objects': { sidebarLabel: 'Удаление объектов с графа' },
+
+  '/markup': { sidebarLabel: 'Markup Overview' },
+  '/markup/finder': { sidebarLabel: 'Address Finder' },
+  '/markup/requests': { sidebarLabel: 'Markup Requests' },
+  '/markup/examples': { sidebarLabel: 'Sample Addresses' },
+
+  '/ru/markup': { sidebarLabel: 'Обзор кабинета разметки' },
+  '/ru/markup/finder': { sidebarLabel: 'Поисковик адресов' },
+  '/ru/markup/requests': { sidebarLabel: 'Запросы на разметку' },
+  '/ru/markup/examples': { sidebarLabel: 'Примеры адресов' },
+};
+
+const META_OVERRIDES = {
+  '/api': {
+    pages: ['---Overview---', 'index', 'transaction-dashboard', 'faq', 'technical'],
+  },
+  '/api/faq': {
+    title: 'Guides & Concepts',
+    pages: [
+      'creating-api-key',
+      'blockchain-identification',
+      'risk-definition',
+      'api-categories',
+    ],
+  },
+  '/api/technical': {
+    title: 'API v4 Reference',
+    pages: [
+      'address-risk',
+      'transaction-risk',
+      'user-balances',
+      'category-list',
+      'category-set',
+    ],
+  },
+  '/ru/api': {
+    pages: ['---Обзор---', 'index', 'transaction-dashboard', 'faq', 'technical'],
+  },
+  '/ru/api/faq': {
+    title: 'Начало работы и справочник',
+    pages: [
+      'creating-api-key',
+      'blockchain-identification',
+      'risk-definition',
+      'api-categories',
+    ],
+  },
+  '/ru/api/technical': {
+    title: 'Методы API v4',
+    pages: [
+      'address-risk',
+      'transaction-risk',
+      'user-balances',
+      'category-list',
+      'category-set',
+    ],
+  },
+  '/analyzer': {
+    pages: ['---Overview---', 'index', 'overview', 'visualizer'],
+  },
+  '/analyzer/overview': {
+    title: 'Explorer (Risk Search)',
+    pages: ['address', 'transaction'],
+  },
+  '/analyzer/visualizer': {
+    title: 'Graph Visualizer',
+    pages: [
+      'address',
+      'connection',
+      'cluster-connection',
+      'detailed-info',
+      'removing-objects',
+    ],
+  },
+  '/ru/analyzer': {
+    pages: ['---Обзор---', 'index', 'overview', 'visualizer'],
+  },
+  '/ru/analyzer/overview': {
+    title: 'Эксплорер (Поиск рисков)',
+    pages: ['address', 'transaction'],
+  },
+  '/ru/analyzer/visualizer': {
+    title: 'Визуализатор графа',
+    pages: [
+      'address',
+      'connection',
+      'cluster-connection',
+      'detailed-info',
+      'removing-objects',
+    ],
+  },
+  '/markup': {
+    pages: ['---Overview---', 'index', '---Working with Markup---', 'finder', 'requests', 'examples'],
+  },
+  '/ru/markup': {
+    pages: ['---Обзор---', 'index', '---Работа с разметкой---', 'finder', 'requests', 'examples'],
+  },
+};
+
+function getEffectiveTitle(slug, rawTitle) {
+  return PAGE_OVERRIDES[slug]?.title ?? sanitizeDashes(rawTitle);
+}
+
 async function writeMeta(dirPath, title, pages) {
   await mkdir(dirPath, { recursive: true });
   const payload = title ? { title, pages } : { pages };
@@ -313,11 +482,15 @@ async function main() {
   const dataset = JSON.parse(await readFile(dataPath, 'utf8'));
   const pagesBySlug = new Map(dataset.pages.map((p) => [p.slug, p]));
   const pairSlugs = {};
+  const sidebarLabels = {};
   const searchEntries = [];
 
   for (const p of dataset.pages) {
     if (p.slug && p.pairSlug) {
       pairSlugs[p.slug] = p.pairSlug;
+    }
+    if (p.slug && PAGE_OVERRIDES[p.slug]?.sidebarLabel) {
+      sidebarLabels[p.slug] = PAGE_OVERRIDES[p.slug].sidebarLabel;
     }
   }
 
@@ -340,7 +513,7 @@ async function main() {
     const isSectionRoot = slugRel.split('/').length === 1 || (slugRel.startsWith('ru/') && slugRel.split('/').length === 2);
 
     if (page) {
-      const title = sanitizeDashes(page.title);
+      const title = getEffectiveTitle(page.slug, page.title);
       const description = extractPlainDescription(page);
       const fmLines = ['---', `title: ${JSON.stringify(title)}`];
       if (description) fmLines.push(`description: ${JSON.stringify(description)}`);
@@ -351,7 +524,10 @@ async function main() {
         const cards = node.children
           .map((ch) => {
             const childPage = pagesBySlug.get(ch.slug);
-            const childTitle = sanitizeDashes(childPage?.title || ch.title).replace(/"/g, '&quot;');
+            const childTitle = getEffectiveTitle(
+              ch.slug,
+              childPage?.title || ch.title,
+            ).replace(/"/g, '&quot;');
             const childDesc = extractPlainDescription(childPage ?? {})
               .replace(/"/g, '&quot;')
               .replace(/\r?\n/g, ' ');
@@ -399,8 +575,10 @@ async function main() {
         if (seg) childOrder.push(seg);
         await writeTreeNode(child);
       }
-      const dirTitle = sanitizeDashes(node.title);
-      await writeMeta(path.join(contentDocsDir, slugRel), dirTitle, childOrder);
+      const metaOverride = META_OVERRIDES[node.slug];
+      const dirTitle = metaOverride?.title ?? getEffectiveTitle(node.slug, node.title);
+      const dirPages = metaOverride?.pages ?? childOrder;
+      await writeMeta(path.join(contentDocsDir, slugRel), dirTitle, dirPages);
     }
   }
 
@@ -416,6 +594,11 @@ async function main() {
   await writeFile(searchIndexPath, `${JSON.stringify(searchEntries)}\n`, 'utf8');
   await mkdir(path.dirname(pairSlugsPath), { recursive: true });
   await writeFile(pairSlugsPath, `${JSON.stringify(pairSlugs, null, 2)}\n`, 'utf8');
+  await writeFile(
+    sidebarMetaPath,
+    `${JSON.stringify({ labels: sidebarLabels, hiddenUrls: HIDDEN_SIDEBAR_SLUGS }, null, 2)}\n`,
+    'utf8',
+  );
 
   console.log(`Generated ${dataset.pages.length} MDX pages and ${searchEntries.length} search entries.`);
 }

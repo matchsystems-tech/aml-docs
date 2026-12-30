@@ -5,6 +5,7 @@
 /content/docs/
 /public/search-index.json
 /lib/pair-slugs.json
+/lib/sidebar-meta.json
 next-env.d.ts
 .DS_Store
 *.local
